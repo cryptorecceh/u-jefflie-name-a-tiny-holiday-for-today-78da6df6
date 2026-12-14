@@ -54,6 +54,8 @@ def gate_problems(text):
         found.append("blank")
     if len(text) > LIMIT:
         found.append("over limit: %d chars" % len(text))
+    if len(text.encode("utf-8")) > LIMIT:
+        found.append("over limit in bytes too")
     if "\n" in text or "\r" in text or "\t" in text:
         found.append("not a single clean line")
     if text != text.strip():
